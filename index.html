@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>You're Invited — Birthday Party!</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#FFF7F0;
+      --card:#ffffff;
+      --accent:#FF6B6B;
+      --muted:#6B6B6B;
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Montserrat,system-ui,Arial; margin:0; background:linear-gradient(135deg,#FFF7F0 0%, #FFF0F5 100%); color:#222}
+
+    .container{max-width:920px; margin:40px auto; padding:24px}
+    .card{background:var(--card); border-radius:18px; padding:28px; box-shadow:var(--shadow); display:flex; gap:24px; align-items:center}
+
+    .hero{flex:1; min-width:260px}
+    .hero h1{font-family:Pacifico, cursive; font-size:44px; margin:0 0 6px; color:var(--accent)}
+    .hero p.lead{margin:0 0 12px; font-weight:600; color:var(--muted)}
+
+    .details{flex:1}
+    .meta{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    .meta .item{background:var(--glass); padding:12px; border-radius:12px; text-align:left}
+    .meta .label{font-size:12px; color:var(--muted); margin-bottom:6px}
+    .meta .value{font-weight:700}
+
+    .actions{margin-top:16px; display:flex; gap:12px}
+    .btn{background:var(--accent); color:white; padding:10px 14px; border-radius:10px; border:0; font-weight:700; cursor:pointer}
+    .btn.ghost{background:transparent; color:var(--accent); border:2px solid var(--accent)}
+
+    .image-box{width:180px; height:180px; border-radius:14px; overflow:hidden; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,#FFECEC,#FFF);}
+    .image-box img{width:100%; height:100%; object-fit:cover}
+
+    /* RSVP form */
+    .rsvp-wrap{margin-top:18px}
+    form.rsvp{display:flex; gap:8px; flex-wrap:wrap}
+    form.rsvp input[type="text"], form.rsvp input[type="email"]{flex:1; padding:10px 12px; border-radius:8px; border:1px solid #eee}
+
+    /* Footer / notes */
+    .notes{margin-top:18px; font-size:14px; color:var(--muted)}
+
+    /* Print friendly */
+    @media print{
+      body{background:white}
+      .container{box-shadow:none;margin:0}
+      .btn, form.rsvp{display:none}
+    }
+
+    /* Responsive */
+    @media (max-width:720px){
+      .card{flex-direction:column; align-items:stretch}
+      .image-box{width:100%; height:180px}
+      .meta{grid-template-columns:1fr}
+      .hero h1{font-size:34px}
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card" aria-labelledby="invite-title">
+      <div class="image-box" aria-hidden="true">
+        <!-- Replace the image src with your photo or an illustration -->
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Birthday illustration">
+      </div>
+
+      <div class="hero">
+        <h1 id="invite-title">You're Invited!</h1>
+        <p class="lead">Join us to celebrate Alex's 30th Birthday</p>
+
+        <div class="meta">
+          <div class="item">
+            <div class="label">When</div>
+            <div class="value" id="when">Saturday, December 20, 2025 — 6:00 PM</div>
+          </div>
+          <div class="item">
+            <div class="label">Where</div>
+            <div class="value" id="where">Sunset Rooftop, 123 Park Lane, City</div>
+          </div>
+
+          <div class="item">
+            <div class="label">Dress Code</div>
+            <div class="value" id="dress">Smart Casual</div>
+          </div>
+          <div class="item">
+            <div class="label">Hosted by</div>
+            <div class="value" id="host">Jamie & Family</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="open-rsvp">RSVP</button>
+          <button class="btn ghost" id="add-calendar">Add to Calendar</button>
+          <button class="btn ghost" id="print">Print</button>
+        </div>
+
+        <div class="rsvp-wrap" id="rsvp-wrap" hidden>
+          <form class="rsvp" id="rsvp-form">
+            <input type="text" id="name" placeholder="Your name" required>
+            <input type="email" id="email" placeholder="Email or phone" required>
+            <select id="attending" required>
+              <option value="">Are you attending?</option>
+              <option value="yes">Yes — I'll be there</option>
+              <option value="no">Sorry — can't make it</option>
+            </select>
+            <button class="btn" type="submit">Send RSVP</button>
+          </form>
+          <p class="notes">Tip: The RSVP will open your email client if it can't send directly.</p>
+        </div>
+
+        <p class="notes">Note: Food will be served. If you have dietary restrictions, please mention them in the RSVP.</p>
+      </div>
+    </section>
+
+    <section style="margin-top:20px; text-align:center">
+      <small class="notes">Feel free to edit the text above: change the name, date, venue, or replace the image. This single-file HTML is ready to save as <code>invitation.html</code> and host anywhere.</small>
+    </section>
+  </main>
+
+  <script>
+    // Simple interactivity: toggle RSVP, print, calendar add, and simple "send" via mailto fallback.
+    const openRsvpBtn = document.getElementById('open-rsvp');
+    const rsvpWrap = document.getElementById('rsvp-wrap');
+    const rsvpForm = document.getElementById('rsvp-form');
+    const printBtn = document.getElementById('print');
+    const addCalBtn = document.getElementById('add-calendar');
+
+    openRsvpBtn.addEventListener('click', ()=>{
+      rsvpWrap.hidden = !rsvpWrap.hidden;
+      if(!rsvpWrap.hidden){ document.getElementById('name').focus(); }
+    });
+
+    printBtn.addEventListener('click', ()=> window.print());
+
+    addCalBtn.addEventListener('click', ()=>{
+      // Generates a simple downloadable .ics file on the fly
+      const title = encodeURIComponent("Alex's 30th Birthday");
+      const start = '20251220T180000'; // Edit to match the date/time above (YYYYMMDDTHHMMSS)
+      const end = '20251220T210000';
+      const details = encodeURIComponent('Celebrate with food, drinks, and music.');
+      const location = encodeURIComponent(document.getElementById('where').textContent);
+      const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${decodeURIComponent(title)}\nDTSTART:${start}\nDTEND:${end}\nDESCRIPTION:${decodeURIComponent(details)}\nLOCATION:${decodeURIComponent(location)}\nEND:VEVENT\nEND:VCALENDAR`;
+      const blob = new Blob([ics], {type: 'text/calendar'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'invite.ics'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    rsvpForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const attending = document.getElementById('attending').value;
+
+      // Try to send with Fetch (if you wire this to an endpoint), otherwise fallback to mailto
+      const subject = encodeURIComponent('RSVP for Alex\'s Birthday — ' + name);
+      const body = encodeURIComponent(`Name: ${name}\nContact: ${email}\nAttending: ${attending}\n\nPlease add any notes here.`);
+      window.location.href = `mailto:host@example.com?subject=${subject}&body=${body}`;
+
+      // Show a quick on-page confirmation
+      rsvpWrap.innerHTML = `<p style="font-weight:700;">Thanks, ${name}! Your RSVP has been prepared in your email client. If it didn't open, email host@example.com with the details above.</p>`;
+    });
+  </script>
+</body>
+</html>
